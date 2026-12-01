@@ -1255,3 +1255,66 @@ preset_nomadic_purger = {
 		always = no
 	}
 }
+
+preset_doctrinal_proxy = {
+	icon = "GFX_diplomacy_status_is_doctrinal_proxy"
+	term_data = {
+		discrete_terms = {
+			{
+				key = specialist_type
+				value = specialist_none
+			}
+			{
+				key = subject_integration
+				value = subject_can_not_be_integrated
+			}
+			{
+				key = subject_diplomacy
+				value = subject_can_do_diplomacy
+			}
+			{
+				key = subject_expand
+				value = subject_can_expand
+			}
+			{
+				key = joins_overlord_wars
+				value = joins_overlord_wars_none
+			}
+			{
+				key = joins_subject_wars
+				value = joins_subject_wars_none
+			}
+			{
+				key = subject_loyalty
+				value = subject_loyalty_effects
+			}
+			{
+				key = protectorate
+				value = subject_is_not_protectorate
+			}
+			{
+				key = subject_sensors
+				value = subject_gets_sensors
+			}
+			{
+				key = subject_ideology
+				value = subject_unified_ideology
+			}
+			{
+				key = doctrinal_proxy_conditions
+				value = modifiers_doctrinal_proxy
+			}
+		}
+	}
+	subject_weight = {
+		base = 50
+	}
+	potential = {
+		from = {
+			has_country_flag = unlock_doctrinal_proxy
+		}
+		NOT = {
+			has_ascension_perk = ap_force_of_will
+		}
+	}
+}

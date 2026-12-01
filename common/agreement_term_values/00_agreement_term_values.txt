@@ -1809,3 +1809,27 @@ modifiers_eternal_throne = {
 	extra_term_text_subject = eternal_throne_conditions
 	extra_term_text_overlord = eternal_throne_conditions
 }
+
+modifiers_doctrinal_proxy = {
+	term = doctrinal_proxy_conditions
+	owner_modifier = {
+		diplo_weight_mult = 0.1
+		country_unity_produces_mult = 0.1
+		ideological_strength_bonus_mult = 0.1
+		ideological_resistance_mult = -0.1
+	}
+
+	target_modifier = {
+		country_unity_produces_mult = 0.25
+		ideological_strength_bonus_mult = 0.25
+		ideological_resistance_mult = -0.25
+		country_naval_cap_mult = -0.5
+	}
+
+	possible = {
+		agreement_preset = preset_doctrinal_proxy
+	}
+
+	extra_term_text_overlord = doctrinal_proxy_conditions
+	extra_term_text_subject = doctrinal_proxy_conditions
+}
