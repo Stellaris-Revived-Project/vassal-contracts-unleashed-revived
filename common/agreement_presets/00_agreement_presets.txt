@@ -93,7 +93,10 @@ preset_vassal = {
 				has_civic = civic_inwards_perfection
 			}
 		}
-		NOT = { has_civic = civic_inwards_perfection }
+		NOR = {
+			has_civic = civic_inwards_perfection
+			has_origin = origin_nomadic_purger
+		}
 		OR = {
 			from = { has_origin = origin_imperial_vassal_overlord }
 			tech_unlocked_ratio = {
@@ -171,6 +174,7 @@ preset_subsidiary = {
 
 	potential = {
 		from = { is_megacorp = yes }
+		NOT = { has_origin = origin_nomadic_purger }
 		tech_unlocked_ratio = {
 			who = from
 			ratio >= @protectorate_tech_threshold
@@ -249,6 +253,7 @@ preset_tributary = {
 				is_country_type = awakened_fallen_empire
 			}
 		}
+		NOT = { has_origin = origin_nomadic_purger }
 		tech_unlocked_ratio = {
 			who = from
 			ratio >= @protectorate_tech_threshold
@@ -351,6 +356,7 @@ preset_bulwark = {
 		NOR = {
 			has_civic = civic_inwards_perfection
 			FROM = { has_civic = civic_inwards_perfection }
+			has_origin = origin_nomadic_purger
 		}
 		OR = {
 			FROM = { has_origin = origin_imperial_vassal_overlord }
@@ -442,6 +448,7 @@ preset_scholarium = {
 		NOR = {
 			has_civic = civic_inwards_perfection
 			FROM = { has_civic = civic_inwards_perfection }
+			has_origin = origin_nomadic_purger
 		}
 		OR = {
 			FROM = { has_origin = origin_imperial_vassal_overlord }
@@ -539,6 +546,7 @@ preset_prospectorium = {
 		NOR = {
 			has_civic = civic_inwards_perfection
 			FROM = { has_civic = civic_inwards_perfection }
+			has_origin = origin_nomadic_purger
 		}
 		OR = {
 			FROM = { has_origin = origin_imperial_vassal_overlord }
@@ -609,7 +617,10 @@ preset_protectorate = {
 			is_country_type = default
 		}
 		has_been_declared_crisis = no
-		NOT = { has_country_flag = specialistion_subject_conversion_flag }
+		NOR = {
+			has_country_flag = specialistion_subject_conversion_flag
+			has_origin = origin_nomadic_purger
+		}
 		tech_unlocked_ratio = {
 			who = from
 			ratio < @protectorate_tech_switch
@@ -749,7 +760,7 @@ preset_dominion = {
 	potential = {
 		from = {
 			is_country_type = awakened_fallen_empire
-			has_ethic = ethic_fanatic_spiritualist
+			is_fanatic_spiritualist = yes
 		}
 	}
 }
@@ -801,7 +812,7 @@ preset_satellite = {
 	potential = {
 		from = {
 			is_country_type = awakened_fallen_empire
-			has_ethic = ethic_fanatic_materialist
+			is_fanatic_materialist = yes
 		}
 	}
 }
@@ -847,7 +858,7 @@ preset_signatory = {
 	potential = {
 		from = {
 			is_country_type = awakened_fallen_empire
-			has_ethic = ethic_fanatic_xenophile
+			is_fanatic_xenophile = yes
 		}
 	}
 }
@@ -907,7 +918,7 @@ preset_thrall = {
 	potential = {
 		from = {
 			is_country_type = awakened_fallen_empire
-			has_ethic = ethic_fanatic_xenophobe
+			is_fanatic_xenophobe = yes
 		}
 	}
 }
@@ -1057,6 +1068,10 @@ preset_satrapy = {
 			{
 				key = protectorate
 				value = subject_is_not_protectorate
+			}
+			{
+				key = subject_ideology
+				value = subject_ideological_freedom
 			}
 		}
 		resource_terms = {
@@ -1250,9 +1265,59 @@ preset_nomadic_purger = {
 				value = subject_is_not_protectorate
 			}
 		}
+		resource_terms = {
+			{
+				key = resource_subsidies_energy
+				value = 0.3
+			}
+			{
+				key = resource_subsidies_minerals
+				value = 0.3
+			}
+			{
+				key = resource_subsidies_food
+				value = 0.3
+			}
+			{
+				key = resource_subsidies_volatile_motes
+				value = 0.5
+			}
+			{
+				key = resource_subsidies_exotic_gases
+				value = 0.5
+			}
+			{
+				key = resource_subsidies_rare_crystals
+				value = 0.5
+			}
+			{
+				key = resource_subsidies_alloys
+				value = 0.5
+			}
+			{
+				key = resource_subsidies_minor_artifacts
+				value = 0.5
+			}
+			{
+				key = resource_subsidies_research
+				value = 0.5
+			}
+			{
+				key = resource_subsidies_unity
+				value = 0.5
+			}
+			{
+				key = resource_subsidies_influence
+				value = 0.5
+			}
+		}
+		forced_initial_loyalty = 100
 	}
+	# Not hidden: the daily subject-contract validity check must be able to fall back to this preset for existing purge
+	# vassals on saves made before this became a dedicated subject type. The potential below keeps it out of the UI otherwise.
+	should_ai_use_for_proposals = no
 	potential = {
-		always = no
+		has_origin = origin_nomadic_purger
 	}
 }
 

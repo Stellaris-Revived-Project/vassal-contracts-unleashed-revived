@@ -1583,6 +1583,136 @@ subject_gives_evopred_dna = {
 	}
 }
 
+# Ideology
+
+subject_ideological_ban = {
+	term = subject_ideology
+	loyalty_change = -15
+
+	target_modifier = {
+		monthly_loyalty = -1
+	}
+
+	possible = {
+		custom_tooltip = {
+			owner = {
+				NOT = { exists = ideology }
+			}
+			fail_text = overlord_requires_no_ideology
+		}
+		custom_tooltip = {
+			target = {
+				NOT = { has_country_flag = cant_abandon_ideology_forceofwill }
+			}
+			fail_text = subject_ideology_locked_by_force_of_will
+		}
+		NOT = { is_active_resolution = resolution_intergalacticdirective_a_voice_for_all }
+	}
+
+	triggered_desc = {
+		trigger = {
+			target = {
+				exists = ideology
+			}
+		}
+		text = ideological_ban_tt
+	}
+
+	activate_effect = {
+		set_rule_subject_ideological_type = ideological_ban
+		target = {
+			set_country_flag = under_ideological_ban_law
+			update_ideological_ban_compliance = yes
+			country_event = { id = forceofwill.7220 }
+		}
+	}
+
+	deactivate_effect = {
+		target = {
+			remove_country_flag = under_ideological_ban_law
+			remove_modifier = ideological_ban_not_accomplished
+			country_event = { id = forceofwill.7220 }
+			fire_pending_gestalt_ideology_creation = yes
+		}
+	}
+}
+
+subject_unified_ideology = {
+	term = subject_ideology
+	loyalty_change = -5
+
+	possible = {
+		custom_tooltip = {
+			owner = {
+				exists = ideology
+			}
+			fail_text = overlord_requires_ideology
+		}
+		custom_tooltip = {
+			target = {
+				OR = {
+					NOT = { has_country_flag = cant_abandon_ideology_forceofwill }
+					ideology? = { is_same_value = root.owner.ideology }
+				}
+			}
+			fail_text = subject_cannot_abandon_ideology
+		}
+	}
+
+	triggered_desc = {
+		trigger = {
+			target = {
+				OR = {
+					NOT = { exists = ideology }
+					ideology = {
+						NOT = { is_same_value = root.owner.ideology }
+					}
+				}
+			}
+		}
+		text = unified_ideology_tt
+	}
+
+	activate_effect = {
+		set_rule_subject_ideological_type = unified_ideology
+		target = {
+			set_country_flag = under_unified_ideology_law
+			update_unified_ideology_compliance = yes
+			country_event = { id = forceofwill.7220 }
+		}
+	}
+
+	deactivate_effect = {
+		target = {
+			remove_country_flag = under_unified_ideology_law
+			remove_modifier = unified_ideology_not_accomplished
+			country_event = { id = forceofwill.7220 }
+		}
+	}
+}
+
+subject_ideological_freedom = {
+	term = subject_ideology
+	loyalty_change = 5
+
+	possible = {
+		custom_tooltip = {
+			fail_text = not_allowed_for_doctrinal_proxy
+			NOT = {
+				agreement_preset = preset_doctrinal_proxy
+			}
+		}
+	}
+
+	target_modifier = {
+		monthly_loyalty = 0.5
+	}
+
+	activate_effect = {
+		set_rule_subject_ideological_type = ideological_freedom
+	}
+}
+
 ################
 # HIDDEN TERMS #
 ################
